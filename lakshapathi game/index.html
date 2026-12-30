@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ලක්ෂපති</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;600&family=Yaldevi:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="theme.css">
+<link rel="stylesheet" href="mobile.css">
+</head>
+<body>
+
+<section class="screen on" id="home">
+  <div class="emblem" aria-hidden="true"><b>ල</b></div>
+  <h1>ලක්ෂපති</h1>
+  <p class="note" id="hello">ක්‍රීඩා කිරීමට Google ගිණුමෙන් sign in වන්න.</p>
+  <div id="loading" role="status" hidden><div class="dots"><i></i><i></i><i></i></div><p>Sign in.. please wait</p></div>
+  <button class="g" id="login"><img alt="" src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg">Sign in with Google</button>
+  <button class="big gold" id="play">▶ Play</button>
+  <button class="big" data-go="settings">⚙ Settings</button>
+  <button class="big" data-go="privacy">Privacy Policy</button>
+</section>
+
+<section class="screen" id="profile">
+  <h2>ඔබේ ගිණුම</h2>
+  <div class="form">
+    <label>Display name<input type="text" id="name" maxlength="24"></label>
+    <div>Gender<div class="chips"><label><input type="radio" name="gender" value="boy"> 👦 Boy</label><label><input type="radio" name="gender" value="girl"> 👧 Girl</label></div></div>
+    <label>Birthday<input type="date" id="bday"></label>
+    <div>ඔබ කුමන ක්ෂේත්‍රය තුළ වැඩි දැනුමක් සහිත වේද?<small style="display:block;opacity:.75">ඔබෙන් අසන ප්‍රශ්න තේරීමට මෙය යොදාගැනේ. Settings හරහා ඕනෑම වෙලාවක වෙනස් කළ හැක.</small><div class="chips" id="cats"></div></div>
+    <button class="gold" id="save">ගිණුම සුරකින්න</button>
+    <p>ක්‍රීඩාව අතරතුර දැන්වීම් පෙන්විය හැක.</p>
+    <button data-go="home">ආපසු</button>
+  </div>
+</section>
+
+<section class="screen" id="settings">
+  <h2>Settings</h2>
+  <button class="big" id="sound">🔊 ශබ්දය: On</button>
+  <button class="big" id="edit">ගිණුම වෙනස් කරන්න</button>
+  <button class="big gold" id="adminBtn" hidden>📢 Ads manage</button>
+  <button class="big" id="logout">Sign out</button>
+  <button class="big" data-go="home">ආපසු</button>
+</section>
+
+<section class="screen" id="admin">
+  <h2>Ads manage</h2>
+  <div class="form" id="adminBody"></div>
+  <button class="big" data-go="settings">ආපසු</button>
+</section>
+
+<section class="screen" id="privacy">
+  <h2>Privacy Policy</h2>
+  <div class="form" lang="en">
+    <p><b>Information we collect.</b> Your Google account details used for sign-in (such as name, email address and profile photo), and the display name, gender, birthday and knowledge areas you enter.</p>
+    <p><b>How we use it.</b> To manage your account and to choose questions that suit you. We do not sell your personal information.</p>
+    <p><b>Storage and services.</b> Sign-in and account data are handled by Google Firebase. The game also loads files from Google and jsDelivr servers, which receive technical details such as your IP address.</p>
+    <p><b>On your device.</b> Your browser keeps your sign-in session and a list of recently asked questions.</p>
+    <p><b>Advertisements.</b> Ads may be shown during the game. Links in ads open other websites, which have their own privacy policies.</p>
+    <p><b>Your choices.</b> You can edit your account details in Settings. To have your data deleted, or to ask a question, <a style="color:var(--gold)" href="https://t.me/HansaForge" target="_blank" rel="noopener">contact us</a>.</p>
+    <button data-go="home">Back</button>
+  </div>
+</section>
+
+<section class="screen" id="game">
+  <div class="stage" id="stage">
+  </div>
+  <div class="hud"><button id="cam">🎥 Camera</button><b id="prize"></b><button id="quit">ඉවත් වන්න</button></div>
+  <div id="panel">
+  <div class="q" id="q" aria-live="polite"></div>
+  <div class="opts" id="opts"></div>
+  <button class="gold" id="confirm" hidden>පිළිතුර තහවුරු කරනවාද?</button>
+  </div>
+</section>
+
+<section class="screen" id="end">
+  <h1 id="endTitle"></h1><p id="endText"></p>
+  <button class="big gold" id="again">නැවත ක්‍රීඩා කරන්න</button>
+  <button class="big" data-go="home">Home</button>
+</section>
+
+<script type="module" src="game.js"></script>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').catch(error => {
+      console.error('Service worker registration failed:', error);
+    });
+  });
+}
+</script>
+</body>
+</html>

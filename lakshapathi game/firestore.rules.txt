@@ -1,0 +1,40 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isAdmin() {
+      return request.auth != null
+        && request.auth.token.email == "adeeshakavihansa12@gmail.com"
+        && request.auth.token.email_verified == true;
+    }
+
+    // Player accounts: තමන්ගේ data පමණයි
+    match /users/{uid} {
+      allow read, write: if request.auth != null && request.auth.uid == uid;
+    }
+
+    // Ads: sign in වූ අයට read, admin ට පමණක් write
+    // Document ID 1-20 පමණක්, එනිසා උපරිම ads 20යි
+    match /ads/{adId} {
+      allow read: if request.auth != null;
+      allow delete: if isAdmin();
+      allow create, update: if isAdmin()
+        && adId.matches('^([1-9]|1[0-9]|20)$')
+        && request.resource.data.keys().hasOnly(['topic','desc','show','btnText','link'])
+        && request.resource.data.keys().hasAll(['topic','desc','show','btnText','link'])
+        && request.resource.data.topic is string
+        && request.resource.data.topic.size() > 0
+        && request.resource.data.topic.size() <= 80
+        && request.resource.data.desc is string
+        && request.resource.data.desc.size() > 0
+        && request.resource.data.desc.size() <= 400
+        && request.resource.data.show is bool
+        && request.resource.data.btnText is string
+        && request.resource.data.btnText.size() <= 30
+        && request.resource.data.link is string
+        && request.resource.data.link.size() <= 500
+        && (request.resource.data.show == false
+            || request.resource.data.link.matches('^https://.*'));
+    }
+  }
+}

@@ -1,0 +1,72 @@
+/* TV show theme */
+html{background:#07031c}
+body{background:radial-gradient(ellipse at 50% 0,#3a1d9a 0,#150a45 45%,#07031c 80%) fixed;overflow-x:hidden}
+body::before{content:"";position:fixed;left:50%;top:-90vmax;width:180vmax;height:180vmax;translate:-50%;z-index:-1;pointer-events:none;
+  background:repeating-conic-gradient(#7fb4ff14 0 6deg,transparent 6deg 30deg);animation:turn 60s linear infinite}
+body::after{content:"";position:fixed;inset:-200px 0 0;z-index:-1;pointer-events:none;
+  background:radial-gradient(2px 2px at 30px 40px,#fff,transparent),radial-gradient(2px 2px at 140px 120px,#ffd66b,transparent),radial-gradient(1px 1px at 90px 170px,#8fd8ff,transparent);
+  background-size:200px 200px;opacity:.55;animation:drift 12s linear infinite}
+@keyframes drift{to{translate:0 200px}}
+
+.screen.on>*{animation:rise .55s cubic-bezier(.2,1.4,.4,1) backwards}
+.screen.on>:nth-child(2){animation-delay:.08s}.screen.on>:nth-child(3){animation-delay:.16s}
+.screen.on>:nth-child(4){animation-delay:.24s}.screen.on>:nth-child(5){animation-delay:.32s}
+.screen.on>:nth-child(n+6){animation-delay:.4s}
+@keyframes rise{from{opacity:0;translate:0 26px}}
+
+h1,h2{background:linear-gradient(100deg,#ffb300 20%,#fff6c9 40%,#ffc83d 60%,#ff9d00 80%);background-size:250% 100%;
+  -webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 4px 12px #ffae0066);line-height:1.4}
+.screen.on>h1{animation:shine 4s linear infinite}
+h2{font-size:2rem;margin-bottom:12px}
+@keyframes shine{to{background-position:-250% 0}}
+
+.emblem{width:150px;height:150px;margin:18px auto 0;position:relative;display:grid;place-items:center}
+.emblem::before,.emblem::after{content:"";position:absolute;inset:0;border-radius:50%;
+  background:conic-gradient(#ffc83d,#7a3cff,#2bd9ff,#ffc83d);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 7px),#000 0);mask:radial-gradient(farthest-side,transparent calc(100% - 7px),#000 0);animation:turn 5s linear infinite}
+.emblem::after{inset:18px;animation-direction:reverse;animation-duration:3s}
+.emblem b{font:700 3.4rem Yaldevi,sans-serif;color:#ffd76a;text-shadow:0 0 22px #ffb000;animation:beat 1.8s ease-in-out infinite}
+.emblem+h1{margin-top:6px}
+@keyframes beat{50%{scale:1.15}}
+
+button{transition:scale .2s,filter .2s;box-shadow:0 4px 18px #0007}
+button:not(:disabled):hover{scale:1.04;filter:brightness(1.2)}
+button:not(:disabled):active{scale:.96}
+
+/* දියමන්ති හැඩැති buttons */
+.big,.opts button,#confirm{--edge:linear-gradient(90deg,#4aa8ff,#d9ecff,#4aa8ff);--fill:linear-gradient(#35248a,#130a42 55%,#24166a);
+  position:relative;isolation:isolate;overflow:hidden;border:0;border-radius:0;background:var(--edge);padding:13px 34px;font-weight:600;
+  clip-path:polygon(24px 0,calc(100% - 24px) 0,100% 50%,calc(100% - 24px) 100%,24px 100%,0 50%)}
+.big::before,.opts button::before,#confirm::before{content:"";position:absolute;inset:2px;z-index:-1;background:var(--fill);clip-path:inherit}
+.big::after,.opts button::after,#confirm::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:35%;transform:skewX(-25deg);background:linear-gradient(90deg,transparent,#fff6,transparent);pointer-events:none}
+.big:hover::after,.opts button:hover::after,.gold.big::after,#confirm::after{animation:sweep 2.2s infinite}
+@keyframes sweep{45%,100%{left:130%}}
+.big.gold,#confirm{--edge:#fff1ad;--fill:linear-gradient(#ffe27a,#ffb300 55%,#e88a00);color:#2a1400;font-size:1.15rem}
+.big:focus-visible,.opts button:focus-visible,#confirm:focus-visible{--edge:#fff;filter:brightness(1.35)}
+#play{font-size:1.5rem;padding:16px}
+.g{border:0;font-weight:600}
+
+.q{border-color:#ffc83d;box-shadow:0 0 22px #ffc83d55,inset 0 0 26px #7a3cff88}
+.opts button{animation:slide .5s backwards}
+.opts button:nth-child(even){animation-name:slideR}
+.opts button:nth-child(n+3){animation-delay:.18s}
+@keyframes slide{from{opacity:0;translate:-60px}}
+@keyframes slideR{from{opacity:0;translate:60px}}
+.opts .sel{--fill:linear-gradient(#ffd75a,#f09a00);--edge:#fff}
+.opts .ok{--fill:linear-gradient(#2fd477,#0c7a3d);--edge:#c9ffdd;animation:blink .35s 6 alternate}
+.opts .no{--fill:linear-gradient(#ff5468,#a00f24);--edge:#ffd0d6;animation:blink .35s 6 alternate}
+@keyframes blink{to{filter:brightness(1.7)}}
+
+.stage{border:2px solid #7fb4ff;box-shadow:0 0 30px #4a7dff66}
+#prize{background:#000a;border:1px solid #ffc83d;border-radius:20px;padding:4px 14px;color:#ffd76a}
+.form,.adcard{background:#160c4ccc;border:1px solid #7fb4ff77;border-radius:18px;padding:20px;box-shadow:0 0 34px #4a2bd966}
+.adcard{animation:rise .4s}
+@media(prefers-reduced-motion:reduce){*::before,*::after{animation:none!important}}
+
+/* තිත් තුනේ loader */
+.dots{display:flex;gap:12px;justify-content:center;padding-top:22px}
+.dots i{width:18px;height:18px;border-radius:50%;background:#ffc83d;box-shadow:0 0 14px #ffae00;animation:hopdot .9s ease-in-out infinite}
+.dots i:nth-child(2){background:#2bd9ff;box-shadow:0 0 14px #2bd9ff;animation-delay:.15s}
+.dots i:nth-child(3){background:#d04bff;box-shadow:0 0 14px #d04bff;animation-delay:.3s}
+@keyframes hopdot{0%,60%,100%{translate:0;scale:1.15 .85}30%{translate:0 -22px;scale:.95 1.05}}
+#loading{margin:8px 0}#loading p{margin-top:8px;font-weight:600}
+@media(prefers-reduced-motion:reduce){.dots i{animation:hopdot 1.6s ease-in-out infinite!important}}

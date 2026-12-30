@@ -1,0 +1,31 @@
+/* Game screen: studio එක full screen, ප්‍රශ්න ඒ උඩින් */
+#game.on{position:fixed;inset:0;max-width:none;margin:0;padding:0;height:100vh;height:100dvh;overflow:hidden}
+#game .stage{position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:0;box-shadow:none;animation:none}
+#game .hud{position:absolute;left:0;right:0;top:0;margin:0;animation:none;gap:8px;font-size:.85rem;
+  padding:calc(8px + env(safe-area-inset-top,0px)) calc(10px + env(safe-area-inset-right,0px)) 0 calc(10px + env(safe-area-inset-left,0px))}
+#game .hud button{padding:4px 12px;background:#130a42cc}
+#panel{position:absolute;left:0;right:0;bottom:0;max-height:70%;overflow-y:auto;animation:none;
+  padding:18px max(10px,env(safe-area-inset-right,0px)) calc(8px + env(safe-area-inset-bottom,0px)) max(10px,env(safe-area-inset-left,0px));
+  background:linear-gradient(transparent,#07031ccc 22px,#07031cee)}
+#panel>*{max-width:900px;margin-left:auto;margin-right:auto}
+#panel .q{padding:8px 24px;border-radius:30px;line-height:1.45;font-size:clamp(.9rem,2.3vmin + .3rem,1.2rem)}
+#panel .opts{grid-template-columns:1fr 1fr;gap:6px 12px;margin-top:8px;margin-bottom:6px}
+#panel .opts button{padding:7px 28px;line-height:1.35;font-size:clamp(.85rem,2vmin + .3rem,1.05rem)}
+#confirm{display:block;padding:6px 36px;font-size:1rem}
+#confirm[hidden]{display:block!important;visibility:hidden}
+
+@media (orientation:portrait) and (max-width:600px){
+  #panel .opts{grid-template-columns:1fr}
+}
+/* phone landscape */
+@media (max-height:500px){
+  #panel{padding-top:10px}
+  #panel .q{padding:4px 22px}
+  #panel .opts button{padding:4px 26px}
+  #panel .opts{gap:4px 10px;margin-top:5px;margin-bottom:4px}
+  #confirm{padding:3px 34px}
+  .emblem{width:80px;height:80px;margin-top:0}.emblem b{font-size:1.8rem}
+  h1{margin:4px 0;font-size:2rem}
+  .big{margin:7px auto;padding:8px 34px}#play{padding:9px;font-size:1.2rem}
+}
+.adback{place-items:safe center}
